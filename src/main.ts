@@ -11,8 +11,13 @@ const MODEL_URL = '/models/OldWardrobe.glb'
 const TARGET_MODEL_HEIGHT_METERS = 1.8
 const DEG_TO_RAD = Math.PI / 180
 const RAD_TO_DEG = 180 / Math.PI
+const INITIAL_WARDROBE_TRANSFORM: TransformSnapshot = {
+  position: { x: 1.6584, y: 0, z: -6.4371 },
+  rotationDegrees: { x: 0, y: 0, z: 0 },
+  scale: 1,
+}
 
-type WorkMode = Extract<Mode, 'Floorplan' | 'Model' | 'Panorama' | 'Topview'>
+type WorkMode = Extract<Mode, 'Floorplan' | 'Mapview' | 'Model' | 'Panorama' | 'Topview'>
 
 type TransformSnapshot = {
   position: { x: number; y: number; z: number }
@@ -30,18 +35,6 @@ if (!appRoot || !statusElement) {
 const setStatus = (message: string) => {
   params.status = message
   statusElement.textContent = message
-}
-
-const firstObserverPosition = () => {
-  const work = workJson as {
-    observers?: Array<{
-      position?: number[]
-      standing_position?: number[]
-    }>
-  }
-  const observer = work.observers?.[0]
-  const point = observer?.standing_position ?? observer?.position ?? [0, 0, 0]
-  return new THREE.Vector3(point[0] ?? 0, point[1] ?? 0, point[2] ?? 0)
 }
 
 const round = (value: number) => Number(value.toFixed(4))
@@ -136,7 +129,7 @@ const debugControllers: Array<{ updateDisplay: () => void }> = []
 
 const workFolder = gui.addFolder('Work')
 workFolder
-  .add(params, 'mode', ['Floorplan', 'Model', 'Panorama', 'Topview'])
+  .add(params, 'mode', ['Floorplan', 'Mapview', 'Model', 'Panorama', 'Topview'])
   .name('mode')
   .onChange((mode: WorkMode) => {
     five.setState({ mode })
@@ -192,10 +185,14 @@ debugControllers.push(debugFolder.add(params, 'status').name('load status').list
 debugFolder.add(params, 'copyTransform').name('copy transform JSON')
 
 function applyInitialTransform(group: THREE.Group) {
-  const anchor = firstObserverPosition()
-  group.position.set(anchor.x + 1.4, anchor.y, anchor.z - 1.4)
-  group.rotation.set(0, 0, 0)
-  group.scale.setScalar(1)
+  const { position, rotationDegrees, scale } = INITIAL_WARDROBE_TRANSFORM
+  group.position.set(position.x, position.y, position.z)
+  group.rotation.set(
+    toRadians(rotationDegrees.x),
+    toRadians(rotationDegrees.y),
+    toRadians(rotationDegrees.z),
+  )
+  group.scale.setScalar(scale)
 }
 
 function applyGuiTransform() {
