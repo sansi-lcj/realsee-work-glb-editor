@@ -34,7 +34,7 @@ body {
 #status {
   position: fixed;
   top: 16px;
-  right: 16px;
+  left: 16px;
   max-width: min(420px, calc(100vw - 32px));
   padding: 8px 10px;
   border: 1px solid rgb(255 255 255 / 14%);
@@ -48,9 +48,8 @@ body {
 
 .lil-gui.lil-root {
   --width: 330px;
-  top: 58px;
   max-width: calc(100vw - 16px);
-  max-height: calc(100vh - 74px);
+  max-height: calc(100vh - 16px);
   overflow-y: auto;
 }
 
