@@ -7,7 +7,7 @@ import * as THREE from 'three'
 import workJson from '@realsee/open-works/virtual/81w1MyAQybVcNa97ME/work.json'
 import './styles.css'
 
-const MODEL_URL = '/models/OldWardrobe.glb'
+const MODEL_URL = 'models/OldWardrobe.glb'
 const TARGET_MODEL_HEIGHT_METERS = 1.8
 const DEG_TO_RAD = Math.PI / 180
 const RAD_TO_DEG = 180 / Math.PI
