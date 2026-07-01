@@ -317,8 +317,7 @@ async function copyTransform() {
 
 async function loadWork() {
   setStatus('Loading Work scene...')
-  await five.load(parseWork(workJson))
-  five.setState({ mode: Five.Mode.Floorplan })
+  await five.load(parseWork(workJson), { mode: Five.Mode.Floorplan })
   five.needsRender = true
   setStatus('Work scene loaded.')
 }
